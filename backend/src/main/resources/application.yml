@@ -1,0 +1,28 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: enterprise-ai-agent-workbench
+  profiles:
+    active: ${SPRING_PROFILES_ACTIVE:h2}
+  jpa:
+    open-in-view: false
+
+workbench:
+  confidentiality-banner: "CONFIDENTIAL — INTERNAL ENTERPRISE USE ONLY"
+  skills-directory: ${SKILLS_DIR:../skills}
+  llm:
+    # Supported: demo | openai | gemini
+    provider: ${LLM_PROVIDER:demo}
+    openai:
+      api-key: ${OPENAI_API_KEY:}
+      base-url: ${OPENAI_BASE_URL:https://api.openai.com/v1}
+      model: ${OPENAI_MODEL:gpt-4o-mini}
+    gemini:
+      api-key: ${GEMINI_API_KEY:}
+      base-url: ${GEMINI_BASE_URL:https://generativelanguage.googleapis.com/v1beta}
+      model: ${GEMINI_MODEL:gemini-2.5-flash}
+  orchestrator:
+    max-subagent-depth: 3
+    rag-top-k: 3
